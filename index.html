@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Roti Kita | Bakery</title>
+  </head>
+
+  <body>
+    <nav>
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="#">
+            <img src="assets/logo-white.png" alt="logo" class="logo-white" />
+            <img src="assets/logo-white.png" alt="logo" class="logo-dark" />
+          </a>
+        </div>
+
+        <button
+          class="nav__menu__btn"
+          id="menu-btn"
+          type="button"
+          aria-label="Buka menu"
+          aria-expanded="false"
+        >
+          <i class="ri-menu-3-line"></i>
+        </button>
+      </div>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#menu">Menu Roti</a></li>
+        <li><a href="#service">Layanan</a></li>
+        <li><a href="#" id="nav-open-cart">Keranjang</a></li>
+      </ul>
+
+      <div class="nav__btns">
+        <button
+          class="btn nav-cart-link"
+          id="open-cart"
+          type="button"
+          aria-label="Buka keranjang"
+          aria-controls="cart-overlay"
+          aria-expanded="false"
+        >
+          <i class="ri-shopping-bag-line"></i>
+          <span id="cart-count" class="cart-count">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <header class="section__container header__container" id="home">
+      <div class="header__image">
+        <div class="image">
+          <img src="assets/header.png" alt="header" />
+        </div>
+      </div>
+
+      <div class="header__content">
+        <div class="header__top">
+          <span>
+            <img src="assets/header.png" alt="header" />
+          </span>
+          <h2>Roti Segar Setiap Hari</h2>
+        </div>
+
+        <h1>Nikmati <span>Roti</span> Favorit, Pesan Lebih Mudah</h1>
+
+        <p>
+          Temukan berbagai pilihan roti fresh dari oven. Pesan dengan mudah
+          dan nikmati kelezatannya kapan saja.
+        </p>
+
+        <div class="header__btns">
+          <button class="btn">
+            Pesan Sekarang
+            <span><i class="ri-arrow-right-line"></i></span>
+          </button>
+          <button class="btn">Lihat Menu</button>
+        </div>
+
+        <div class="header__flex">
+          <div class="header__card">
+            <img src="assets/header_content-1.webp" alt="header__content" />
+            <h4>Roti Cokelat</h4>
+          </div>
+
+          <div class="header__card">
+            <img src="assets/header_content-2.png" alt="header__content" />
+            <h4>Roti Keju</h4>
+          </div>
+
+          <div class="header__card">
+            <img src="assets/header_content-11.jpg" alt="header__content" />
+            <h4>Croissant</h4>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section__container menu__container" id="menu">
+      <h2 class="section__header">Menu <span>Roti Kami</span></h2>
+
+      <div class="menu__grid">
+        <div class="menu__card" data-name="Roti Cokelat" data-price="12000">
+          <img src="assets/menu-1.png" alt="Roti Cokelat" />
+          <h4>Roti Cokelat</h4>
+          <p>Roti lembut dengan isian cokelat manis yang lumer di setiap gigitan.</p>
+          <div class="menu__card__footer">
+            <h3>Rp12.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+
+        <div class="menu__card" data-name="Roti Keju" data-price="15000">
+          <img src="assets/menu-2.png" alt="Roti Keju" />
+          <h4>Roti Keju</h4>
+          <p>Roti empuk dengan taburan keju gurih yang melimpah.</p>
+          <div class="menu__card__footer">
+            <h3>Rp15.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+
+        <div class="menu__card" data-name="Croissant Butter" data-price="18000">
+          <img src="assets/menu-3.jpg" alt="Croissant Butter" />
+          <h4>Croissant Butter</h4>
+          <p>Pastry berlapis yang renyah di luar dan lembut di dalam.</p>
+          <div class="menu__card__footer">
+            <h3>Rp18.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+
+        <div class="menu__card" data-name="Roti Sosis" data-price="16000">
+          <img src="assets/menu-4.png" alt="Roti Sosis" />
+          <h4>Roti Sosis</h4>
+          <p>Roti gurih berisi sosis pilihan, cocok untuk camilan.</p>
+          <div class="menu__card__footer">
+            <h3>Rp16.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+
+        <div class="menu__card" data-name="Donat Gula" data-price="10000">
+          <img src="assets/menu-5.png" alt="Donat Gula" />
+          <h4>Donat Gula</h4>
+          <p>Donat klasik yang empuk dengan taburan gula halus.</p>
+          <div class="menu__card__footer">
+            <h3>Rp10.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+
+        <div class="menu__card" data-name="Roti Susu" data-price="14000">
+          <img src="assets/menu-6.png" alt="Roti Susu" />
+          <h4>Roti Susu</h4>
+          <p>Roti lembut dengan rasa susu creamy dan aroma harum.</p>
+          <div class="menu__card__footer">
+            <h3>Rp14.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu__btn">
+        <a class="btn" href="#" id="menu-open-cart">
+          Lihat Keranjang
+          <span><i class="ri-arrow-right-line"></i></span>
+        </a>
+      </div>
+
+      <!-- KERANJANG: hidden ditambahkan agar tidak muncul saat halaman dibuka -->
+      <div
+        class="cart-overlay"
+        id="cart-overlay"
+        aria-hidden="true"
+        hidden
+      >
+        <aside
+          class="cart-panel cart-drawer"
+          id="keranjang"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cart-title"
+        >
+          <div class="cart-drawer-header">
+            <h2 class="section__header" id="cart-title">
+              Keranjang <span>Belanja</span>
+            </h2>
+
+            <button
+              class="cart-close"
+              id="close-cart"
+              type="button"
+              aria-label="Tutup keranjang"
+            >
+              <i class="ri-close-line"></i>
+            </button>
+          </div>
+
+          <div id="cart-items" class="cart-items">
+            <p class="cart-empty">
+              Keranjang masih kosong. Silakan pilih roti favoritmu.
+            </p>
+          </div>
+
+          <div class="checkout-details">
+            <h3>Detail Pemesanan</h3>
+
+            <div class="checkout-form-grid">
+              <label>
+                Nama Pemesan
+                <input
+                  type="text"
+                  id="customer-name"
+                  placeholder="Masukkan nama kamu"
+                  required
+                />
+              </label>
+
+              <label>
+                Nomor WhatsApp
+                <input
+                  type="tel"
+                  id="customer-phone"
+                  placeholder="Contoh: 081234567890"
+                  required
+                />
+              </label>
+            </div>
+
+            <fieldset class="checkout-fieldset">
+              <legend>Metode Pengambilan</legend>
+
+              <div class="checkout-choice">
+                <label class="checkout-option">
+                  <input
+                    type="radio"
+                    name="delivery-method"
+                    value="Pickup (ambil di toko)"
+                    checked
+                  />
+                  <span>
+                    <i class="ri-store-2-line"></i>
+                    <strong>Pickup</strong>
+                    <small>Ambil langsung di toko</small>
+                  </span>
+                </label>
+
+                <label class="checkout-option">
+                  <input
+                    type="radio"
+                    name="delivery-method"
+                    value="Delivery (diantar)"
+                  />
+                  <span>
+                    <i class="ri-e-bike-2-line"></i>
+                    <strong>Delivery</strong>
+                    <small>Pesanan diantar ke alamat</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label
+              id="delivery-address-wrap"
+              class="delivery-address-wrap"
+              hidden
+            >
+              Alamat Pengantaran
+              <textarea
+                id="delivery-address"
+                rows="3"
+                placeholder="Masukkan alamat lengkap, patokan, dan kecamatan"
+              ></textarea>
+            </label>
+
+            <label>
+              Metode Pembayaran
+              <select id="payment-method">
+                <option value="Bayar saat mengambil / pesanan diterima">
+                  Bayar saat mengambil / pesanan diterima
+                </option>
+                <option value="Transfer bank atau e-wallet (konfirmasi melalui WhatsApp)">
+                  Transfer bank / e-wallet
+                </option>
+              </select>
+            </label>
+
+            <p class="checkout-note">
+              Ongkos kirim dan detail pembayaran akan dikonfirmasi admin
+              melalui WhatsApp.
+            </p>
+          </div>
+
+          <div class="cart-summary">
+            <h3>Total Pesanan: <span id="cart-total">Rp0</span></h3>
+            <button class="btn" id="checkout-wa" type="button">
+              Lanjut Checkout via WhatsApp
+              <i class="ri-whatsapp-line"></i>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="service" id="service">
+      <div class="section__container service__container">
+        <h2 class="section__header">Cara <span>Pemesanan</span></h2>
+
+        <div class="service__grid">
+          <div class="service__card">
+            <div>
+              <img src="assets/service-1.png" alt="service" />
+            </div>
+            <h4>Pilih Roti Favorit</h4>
+            <p>
+              Jelajahi pilihan roti dan pastry kami, lalu pilih produk
+              favoritmu dengan mudah.
+            </p>
+            <a href="#">
+              Selengkapnya
+              <span><i class="ri-arrow-right-line"></i></span>
+            </a>
+          </div>
+
+          <div class="service__card">
+            <div>
+              <img src="assets/service-2.png" alt="service" />
+            </div>
+            <h4>Konfirmasi Pesanan</h4>
+            <p>
+              Pesananmu akan dikonfirmasi langsung oleh tim kami melalui
+              WhatsApp.
+            </p>
+            <a href="#">
+              Selengkapnya
+              <span><i class="ri-arrow-right-line"></i></span>
+            </a>
+          </div>
+
+          <div class="service__card">
+            <div>
+              <img src="assets/service-3.png" alt="service" />
+            </div>
+            <h4>Pilih Roti Favorit</h4>
+            <p>
+              Pilih pengambilan langsung atau tanyakan pilihan pengantaran
+              yang tersedia melalui WhatsApp.
+            </p>
+            <a href="#">
+              Selengkapnya
+              <span><i class="ri-arrow-right-line"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner" id="cart">
+      <div class="section__container banner__container">
+        <div class="banner__image">
+          <img src="assets/banner.png" alt="banner" />
+        </div>
+
+        <div class="banner__content">
+          <h2 class="section__header">
+            Dibuat Segar, <span>Disajikan Lezat</span>
+          </h2>
+
+          <p>
+            Di Roti Kita, setiap roti dibuat dengan bahan pilihan dan proses
+            yang mengutamakan kualitas. Temukan rasa favoritmu dan nikmati
+            kesegaran di setiap gigitan.
+          </p>
+
+          <div class="banner__btn">
+            <button class="btn">
+              Selengkapnya
+              <span><i class="ri-arrow-right-line"></i></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section__container customer__container">
+      <div class="customer__image">
+        <img src="assets/customer.png" alt="customer" />
+      </div>
+
+      <div class="customer__content">
+        <h2 class="section__header">Kata <span>Pelanggan</span></h2>
+
+        <div class="swiper">
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="customer__card">
+                <div class="customer__card__header">
+                  <div>Pembelian Terverifikasi</div>
+                  <span>23 Oct 2024</span>
+                </div>
+
+                <p>
+                  This is my go-to choice for healthy meals on busy days.
+                  I appreciate how they balance flavor with nutrition,
+                  making it easy to stick to my healthy eating goals while
+                  still enjoying delicious food.
+                </p>
+
+                <div class="customer__card__footer">
+                  <img src="assets/customer-1.jpg" alt="customer" />
+                  <div>
+                    <h4>Sarah Johnson</h4>
+                    <h5>Nutritionist</h5>
+                    <div class="customer__rating">
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-half-fill"></i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="customer__card">
+                <div class="customer__card__header">
+                  <div>Pembelian Terverifikasi</div>
+                  <span>15 Nov 2024</span>
+                </div>
+
+                <p>
+                  I love the convenience and variety that they offers.
+                  The real-time order tracking is such a thoughtful
+                  feature—it ensures I never have to wonder about my
+                  meal's status.
+                </p>
+
+                <div class="customer__card__footer">
+                  <img src="assets/customer-2.jpg" alt="customer" />
+                  <div>
+                    <h4>Rajesh Patel</h4>
+                    <h5>Software Engineer</h5>
+                    <div class="customer__rating">
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-fill"></i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="customer__card">
+                <div class="customer__card__header">
+                  <div>Pembelian Terverifikasi</div>
+                  <span>23 Nov 2024</span>
+                </div>
+
+                <p>
+                  The dishes are not only flavorful but also packed with
+                  nutrients, which is essential for my active lifestyle.
+                  It's a fantastic option for anyone who values healthy
+                  eating!
+                </p>
+
+                <div class="customer__card__footer">
+                  <img src="assets/customer-3.jpg" alt="customer" />
+                  <div>
+                    <h4>Emily Brown</h4>
+                    <h5>Fitness Trainer</h5>
+                    <div class="customer__rating">
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-fill"></i></span>
+                      <span><i class="ri-star-half-fill"></i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="customer__swiper__controls">
+            <button class="btn swiper-prev">
+              <i class="ri-arrow-left-line"></i>
+            </button>
+            <button class="btn swiper-next">
+              <i class="ri-arrow-right-line"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="section__container footer__container">
+        <div class="footer__col">
+          <a href="#" class="footer__logo">
+            <img src="assets/logo-white.png" alt="logo" />
+          </a>
+          <p>
+            Nikmati aneka roti segar yang dibuat dengan bahan pilihan.
+            Pesan mudah, rasakan lezatnya di setiap gigitan.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4>Product</h4>
+          <ul class="footer__links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Releases</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Social</h4>
+          <ul class="footer__links">
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Youtube</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Legal</h4>
+          <ul class="footer__links">
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Cookies</a></li>
+            <li><a href="#">Licenses</a></li>
+            <li><a href="#">Settings</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bar">
+        © 2026 Roti Kita. Hak cipta dilindungi.
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
