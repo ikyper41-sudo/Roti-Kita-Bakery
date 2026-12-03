@@ -1671,3 +1671,96 @@ i[class^="ri-"], i[class*=" ri-"] {
     visibility: visible !important;
   }
 }
+
+/* FOOTER MOBILE - 2 KOLOM */
+@media (max-width: 540px) {
+  .footer__container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+    align-items: start;
+  }
+
+  .footer__col:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer__col h4 {
+    margin-bottom: 0.8rem;
+  }
+
+  .footer__links {
+    gap: 0.6rem;
+  }
+}
+
+.header__btns .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.header__btns .btn:nth-child(2) {
+  color: #2E3192;
+  background: transparent;
+  border-color: #FBB040;
+}
+
+/* ===== FIX FINAL BACKGROUND HERO ROTI ===== */
+
+.header__image .image {
+  position: relative;
+  isolation: isolate;
+}
+
+.header__image .image::before {
+  content: "";
+  display: block;
+  position: absolute;
+
+  left: 7%;
+  bottom: 5%;
+  width: 86%;
+  height: 65%;
+
+  background-color: #FBB040;
+
+  /* Bentuk halus dan natural */
+  border-radius: 100px 75px 55px 100px;
+
+  transform: none;
+  clip-path: none;
+  z-index: -1;
+}
+
+/* Hilangkan dekorasi tambahan */
+.header__image .image::after {
+  display: none !important;
+  content: none !important;
+  transform: none !important;
+}
+
+.header__image .image img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Tampilan HP */
+@media (max-width: 768px) {
+  .header__image .image {
+    max-width: 340px;
+    padding-bottom: 2rem;
+  }
+
+  .header__image .image::before {
+    left: 7%;
+    width: 86%;
+    height: 65%;
+    bottom: 5%;
+    border-radius: 75px 65px 45px 75px;
+  }
+}
