@@ -39,7 +39,7 @@ if (typeof ScrollReveal !== "undefined") {
   ScrollReveal().reveal(".customer__image img", { ...scrollRevealOption, origin: "left" });
 }
 
-const CART_STORAGE_KEY = "rotiKitaBasket_v1";
+const CART_STORAGE_KEY = "rotiKitaBasket_v2";
 const keranjang = [];
 const basketPieces = [];
 let selectedPieceId = null;
