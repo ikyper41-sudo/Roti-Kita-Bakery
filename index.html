@@ -13,6 +13,23 @@
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
     <link rel="stylesheet" href="styles.css" />
+
+    <!-- Perbaikan khusus HP untuk jarak dan lapisan section Cara Pemesanan.
+         Desktop tetap menggunakan CSS asli. -->
+    <style>
+      @media screen and (max-width: 768px) {
+        .service::before {
+          z-index: 0;
+        }
+
+        .service .service__container {
+          position: relative;
+          z-index: 2;
+          padding-top: 6rem !important;
+        }
+      }
+    </style>
+
     <title>Roti Kita | Bakery</title>
   </head>
 
@@ -60,11 +77,46 @@
     </nav>
 
     <header class="section__container header__container" id="home">
-      <div class="header__image">
-        <div class="image">
-          <img src="assets/header.png" alt="header" />
-        </div>
-      </div>
+  <div class="header__image">
+  <div class="image pastry-stage" id="pastry-stage">
+
+    <!-- Papan kayu -->
+    <img
+      src="assets/wood-board.png"
+      class="pastry-board"
+      alt="Papan kayu"
+    />
+
+    <!-- Roti pertama -->
+    <img
+      src="assets/roti-plain.png"
+      class="pastry-piece pastry-plain"
+      alt="Roti original"
+    />
+
+    <!-- Roti kedua -->
+    <img
+      src="assets/roti-cream.png"
+      class="pastry-piece pastry-cream"
+      alt="Roti cream"
+    />
+
+    <!-- Roti ketiga -->
+    <img
+      src="assets/roti-chocolate.png"
+      class="pastry-piece pastry-chocolate"
+      alt="Roti cokelat"
+    />
+
+    <!-- Roti keempat -->
+    <img
+      src="assets/roti-strawberry.png"
+      class="pastry-piece pastry-strawberry"
+      alt="Roti stroberi"
+    />
+
+  </div>
+</div>
 
       <div class="header__content">
         <div class="header__top">
@@ -94,17 +146,17 @@
 
         <div class="header__flex">
           <div class="header__card">
-            <img src="assets/header_content-1.webp" alt="header__content" />
+            <img src="assets/content-1.png" alt="header__content" />
             <h4>Roti Cokelat</h4>
           </div>
 
           <div class="header__card">
-            <img src="assets/header_content-2.png" alt="header__content" />
+            <img src="assets/content-2.png" alt="header__content" />
             <h4>Roti Keju</h4>
           </div>
 
           <div class="header__card">
-            <img src="assets/header_content-11.jpg" alt="header__content" />
+            <img src="assets/content-3.png" alt="header__content" />
             <h4>Croissant</h4>
           </div>
         </div>
@@ -114,204 +166,233 @@
     <section class="section__container menu__container" id="menu">
       <h2 class="section__header">Menu <span>Roti Kami</span></h2>
 
-      <div class="menu__grid">
-        <div class="menu__card" data-name="Roti Cokelat" data-price="12000">
-          <img src="assets/menu-1.png" alt="Roti Cokelat" />
-          <h4>Roti Cokelat</h4>
-          <p>Roti lembut dengan isian cokelat manis yang lumer di setiap gigitan.</p>
+      <div class="menu-showcase">
+        <aside class="menu-bestseller" aria-label="Menu bestseller">
+        <div class="menu__card menu__card--bestseller" data-name="Bagel Wijen" data-price="12000">
+          <img src="assets/bagel-wijen.png" alt="Bagel Wijen" loading="lazy" />
+          <h4>Bagel Wijen</h4>
+          <p>Bagel bertekstur kenyal dengan permukaan panggang keemasan dan taburan wijen putih serta hitam.</p>
           <div class="menu__card__footer">
             <h3>Rp12.000</h3>
             <button class="btn add-to-cart" type="button">Tambah</button>
           </div>
         </div>
+        </aside>
 
-        <div class="menu__card" data-name="Roti Keju" data-price="15000">
-          <img src="assets/menu-2.png" alt="Roti Keju" />
-          <h4>Roti Keju</h4>
-          <p>Roti empuk dengan taburan keju gurih yang melimpah.</p>
+        <div class="menu-regular-area">
+          <div class="menu-regular-heading">
+            <h3>Menu Lainnya</h3>
+            <span>Geser untuk melihat semua roti <i class="ri-arrow-right-line"></i></span>
+          </div>
+          <div class="menu__grid menu__rail" aria-label="Daftar menu roti lainnya">
+        <div class="menu__card" data-name="Tart Apel Mini" data-price="15000">
+          <img src="assets/tart-apel-mini.png" alt="Tart Apel Mini" loading="lazy" />
+          <h4>Tart Apel Mini</h4>
+          <p>Pastry renyah berlapis dengan isian apel manis dan aroma kayu manis.</p>
           <div class="menu__card__footer">
             <h3>Rp15.000</h3>
             <button class="btn add-to-cart" type="button">Tambah</button>
           </div>
         </div>
-
-        <div class="menu__card" data-name="Croissant Butter" data-price="18000">
-          <img src="assets/menu-3.jpg" alt="Croissant Butter" />
-          <h4>Croissant Butter</h4>
-          <p>Pastry berlapis yang renyah di luar dan lembut di dalam.</p>
+        <div class="menu__card" data-name="Roti Sourdough" data-price="28000">
+          <img src="assets/roti-sourdough.png" alt="Roti Sourdough" loading="lazy" />
+          <h4>Roti Sourdough</h4>
+          <p>Roti fermentasi alami dengan kulit renyah, aroma khas, dan bagian dalam berongga lembut.</p>
           <div class="menu__card__footer">
-            <h3>Rp18.000</h3>
+            <h3>Rp28.000</h3>
             <button class="btn add-to-cart" type="button">Tambah</button>
           </div>
         </div>
-
-        <div class="menu__card" data-name="Roti Sosis" data-price="16000">
-          <img src="assets/menu-4.png" alt="Roti Sosis" />
-          <h4>Roti Sosis</h4>
-          <p>Roti gurih berisi sosis pilihan, cocok untuk camilan.</p>
+        <div class="menu__card" data-name="Roti Sobek" data-price="22000">
+          <img src="assets/roti-sobek.png" alt="Roti Sobek" loading="lazy" />
+          <h4>Roti Sobek</h4>
+          <p>Roti sobek lembut dengan bagian atas keemasan, cocok dinikmati bersama keluarga.</p>
+          <div class="menu__card__footer">
+            <h3>Rp22.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+        <div class="menu__card" data-name="Pretzel Garam" data-price="13000">
+          <img src="assets/pretzel-garam.png" alt="Pretzel Garam" loading="lazy" />
+          <h4>Pretzel Garam</h4>
+          <p>Pretzel panggang dengan tekstur kenyal, kulit mengilap, dan taburan garam kasar.</p>
+          <div class="menu__card__footer">
+            <h3>Rp13.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+        <div class="menu__card" data-name="Cinnamon Roll" data-price="16000">
+          <img src="assets/cinnamon-roll.png" alt="Cinnamon Roll" loading="lazy" />
+          <h4>Cinnamon Roll</h4>
+          <p>Roti gulung lembut dengan isian kayu manis dan lapisan glasir manis di atasnya.</p>
           <div class="menu__card__footer">
             <h3>Rp16.000</h3>
             <button class="btn add-to-cart" type="button">Tambah</button>
           </div>
         </div>
-
-        <div class="menu__card" data-name="Donat Gula" data-price="10000">
-          <img src="assets/menu-5.png" alt="Donat Gula" />
-          <h4>Donat Gula</h4>
-          <p>Donat klasik yang empuk dengan taburan gula halus.</p>
+        <div class="menu__card" data-name="Roti Brioche" data-price="18000">
+          <img src="assets/roti-brioche.png" alt="Roti Brioche" loading="lazy" />
+          <h4>Roti Brioche</h4>
+          <p>Roti brioche lembut dengan tekstur empuk dan permukaan mengilap berwarna keemasan.</p>
           <div class="menu__card__footer">
-            <h3>Rp10.000</h3>
+            <h3>Rp18.000</h3>
             <button class="btn add-to-cart" type="button">Tambah</button>
           </div>
         </div>
-
-        <div class="menu__card" data-name="Roti Susu" data-price="14000">
-          <img src="assets/menu-6.png" alt="Roti Susu" />
-          <h4>Roti Susu</h4>
-          <p>Roti lembut dengan rasa susu creamy dan aroma harum.</p>
+        <div class="menu__card" data-name="Roti Artisan" data-price="25000">
+          <img src="assets/roti-artisan.png" alt="Roti Artisan" loading="lazy" />
+          <h4>Roti Artisan</h4>
+          <p>Roti artisan berkulit renyah dengan bagian dalam berongga dan tekstur rustic.</p>
+          <div class="menu__card__footer">
+            <h3>Rp25.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+        <div class="menu__card" data-name="Pretzel Klasik" data-price="14000">
+          <img src="assets/pretzel-klasik.png" alt="Pretzel Klasik" loading="lazy" />
+          <h4>Pretzel Klasik</h4>
+          <p>Pretzel klasik berbentuk simpul dengan kulit panggang keemasan dan taburan garam.</p>
           <div class="menu__card__footer">
             <h3>Rp14.000</h3>
             <button class="btn add-to-cart" type="button">Tambah</button>
           </div>
         </div>
+        <div class="menu__card" data-name="Kue Sus Krim" data-price="12000">
+          <img src="assets/kue-sus-krim.png" alt="Kue Sus Krim" loading="lazy" />
+          <h4>Kue Sus Krim</h4>
+          <p>Kue sus lembut bertabur gula halus dengan isian krim vanila yang lembut.</p>
+          <div class="menu__card__footer">
+            <h3>Rp12.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+        <div class="menu__card" data-name="Roti Gandum" data-price="18000">
+          <img src="assets/roti-gandum.png" alt="Roti Gandum" loading="lazy" />
+          <h4>Roti Gandum</h4>
+          <p>Roti gandum dengan tekstur padat lembut dan rasa khas gandum, cocok untuk sarapan.</p>
+          <div class="menu__card__footer">
+            <h3>Rp18.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+        <div class="menu__card" data-name="Croissant Butter" data-price="18000">
+          <img src="assets/croissant-butter.png" alt="Croissant Butter" loading="lazy" />
+          <h4>Croissant Butter</h4>
+          <p>Croissant butter dengan lapisan pastry berongga, renyah di luar dan lembut di dalam.</p>
+          <div class="menu__card__footer">
+            <h3>Rp18.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+        <div class="menu__card" data-name="Croissant Cokelat" data-price="22000">
+          <img src="assets/croissant-cokelat.png" alt="Croissant Cokelat" loading="lazy" />
+          <h4>Croissant Cokelat</h4>
+          <p>Croissant berlapis dengan isian cokelat yang kaya rasa di setiap gigitan.</p>
+          <div class="menu__card__footer">
+            <h3>Rp22.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+        <div class="menu__card" data-name="Baguette" data-price="20000">
+          <img src="assets/baguette.png" alt="Baguette" loading="lazy" />
+          <h4>Baguette</h4>
+          <p>Roti baguette khas dengan bentuk panjang, kulit renyah, dan bagian dalam bertekstur lembut.</p>
+          <div class="menu__card__footer">
+            <h3>Rp20.000</h3>
+            <button class="btn add-to-cart" type="button">Tambah</button>
+          </div>
+        </div>
+          </div>
+        </div>
       </div>
+      <section class="visual-cart" aria-labelledby="visual-cart-title">
+        <div class="visual-cart__heading">
+          <div>
+            <span class="visual-cart__eyebrow">PILIHAN ROTI KAMU</span>
+            <h3 id="visual-cart-title">Keranjang <span>Roti</span></h3>
+            <p>Tekan gambar roti untuk memilih, lalu tekan × untuk mengeluarkannya.</p>
+          </div>
+          <span class="visual-cart__count"><span id="basket-count">0</span> roti</span>
+        </div>
 
-      <div class="menu__btn">
-        <a class="btn" href="#" id="menu-open-cart">
-          Lihat Keranjang
-          <span><i class="ri-arrow-right-line"></i></span>
-        </a>
-      </div>
+        <div class="wood-basket" aria-label="Keranjang kayu">
+          <div id="cart-items" class="basket-items" aria-live="polite">
+            <p class="basket-empty">Keranjang masih kosong. Tambahkan roti favoritmu.</p>
+          </div>
+        </div>
 
-      <!-- KERANJANG: hidden ditambahkan agar tidak muncul saat halaman dibuka -->
-      <div
-        class="cart-overlay"
-        id="cart-overlay"
-        aria-hidden="true"
-        hidden
-      >
-        <aside
-          class="cart-panel cart-drawer"
-          id="keranjang"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cart-title"
-        >
+        <div class="visual-cart__checkout">
+          <p>Harga dan total pesanan dihitung saat checkout.</p>
+          <button class="btn" id="menu-open-cart" type="button">
+            Bayar / Checkout
+            <i class="ri-arrow-right-line"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Panel checkout: mempertahankan form dan alur WhatsApp yang sudah ada -->
+      <div class="cart-overlay" id="cart-overlay" aria-hidden="true" hidden>
+        <aside class="cart-panel cart-drawer" id="keranjang" role="dialog"
+          aria-modal="true" aria-labelledby="cart-title">
           <div class="cart-drawer-header">
-            <h2 class="section__header" id="cart-title">
-              Keranjang <span>Belanja</span>
-            </h2>
-
-            <button
-              class="cart-close"
-              id="close-cart"
-              type="button"
-              aria-label="Tutup keranjang"
-            >
+            <h2 class="section__header" id="cart-title">Checkout <span>Pesanan</span></h2>
+            <button class="cart-close" id="close-cart" type="button" aria-label="Tutup checkout">
               <i class="ri-close-line"></i>
             </button>
           </div>
 
-          <div id="cart-items" class="cart-items">
-            <p class="cart-empty">
-              Keranjang masih kosong. Silakan pilih roti favoritmu.
-            </p>
-          </div>
+          <p class="checkout-intro">Lengkapi data berikut untuk melanjutkan pesanan melalui WhatsApp.</p>
 
           <div class="checkout-details">
             <h3>Detail Pemesanan</h3>
-
             <div class="checkout-form-grid">
-              <label>
-                Nama Pemesan
-                <input
-                  type="text"
-                  id="customer-name"
-                  placeholder="Masukkan nama kamu"
-                  required
-                />
+              <label>Nama Pemesan
+                <input type="text" id="customer-name" placeholder="Masukkan nama kamu" required />
               </label>
-
-              <label>
-                Nomor WhatsApp
-                <input
-                  type="tel"
-                  id="customer-phone"
-                  placeholder="Contoh: 081234567890"
-                  required
-                />
+              <label>Nomor WhatsApp
+                <input type="tel" id="customer-phone" placeholder="Contoh: 081234567890" required />
               </label>
             </div>
 
             <fieldset class="checkout-fieldset">
               <legend>Metode Pengambilan</legend>
-
               <div class="checkout-choice">
                 <label class="checkout-option">
-                  <input
-                    type="radio"
-                    name="delivery-method"
-                    value="Pickup (ambil di toko)"
-                    checked
-                  />
-                  <span>
-                    <i class="ri-store-2-line"></i>
-                    <strong>Pickup</strong>
-                    <small>Ambil langsung di toko</small>
-                  </span>
+                  <input type="radio" name="delivery-method" value="Pickup (ambil di toko)" checked />
+                  <span><i class="ri-store-2-line"></i><strong>Pickup</strong><small>Ambil langsung di toko</small></span>
                 </label>
-
                 <label class="checkout-option">
-                  <input
-                    type="radio"
-                    name="delivery-method"
-                    value="Delivery (diantar)"
-                  />
-                  <span>
-                    <i class="ri-e-bike-2-line"></i>
-                    <strong>Delivery</strong>
-                    <small>Pesanan diantar ke alamat</small>
-                  </span>
+                  <input type="radio" name="delivery-method" value="Delivery (diantar)" />
+                  <span><i class="ri-e-bike-2-line"></i><strong>Delivery</strong><small>Pesanan diantar ke alamat</small></span>
                 </label>
               </div>
             </fieldset>
 
-            <label
-              id="delivery-address-wrap"
-              class="delivery-address-wrap"
-              hidden
-            >
+            <label id="delivery-address-wrap" class="delivery-address-wrap" hidden>
               Alamat Pengantaran
-              <textarea
-                id="delivery-address"
-                rows="3"
-                placeholder="Masukkan alamat lengkap, patokan, dan kecamatan"
-              ></textarea>
+              <textarea id="delivery-address" rows="3" placeholder="Masukkan alamat lengkap, patokan, dan kecamatan"></textarea>
             </label>
 
-            <label>
-              Metode Pembayaran
+            <label>Metode Pembayaran
               <select id="payment-method">
-                <option value="Bayar saat mengambil / pesanan diterima">
-                  Bayar saat mengambil / pesanan diterima
-                </option>
-                <option value="Transfer bank atau e-wallet (konfirmasi melalui WhatsApp)">
-                  Transfer bank / e-wallet
-                </option>
+                <option value="Bayar saat mengambil / pesanan diterima">Bayar saat mengambil / pesanan diterima</option>
+                <option value="Transfer bank atau e-wallet (konfirmasi melalui WhatsApp)">Transfer bank / e-wallet</option>
               </select>
             </label>
-
-            <p class="checkout-note">
-              Ongkos kirim dan detail pembayaran akan dikonfirmasi admin
-              melalui WhatsApp.
-            </p>
+            <p class="checkout-note">Ongkos kirim dan detail pembayaran akan dikonfirmasi admin melalui WhatsApp.</p>
           </div>
+
+          <section class="checkout-order" aria-labelledby="checkout-order-title">
+            <h3 id="checkout-order-title">Rincian Menu</h3>
+            <div id="checkout-order-items" class="checkout-order__items" aria-live="polite">
+              <p class="checkout-order__empty">Belum ada menu yang dipilih.</p>
+            </div>
+          </section>
 
           <div class="cart-summary">
             <h3>Total Pesanan: <span id="cart-total">Rp0</span></h3>
             <button class="btn" id="checkout-wa" type="button">
-              Lanjut Checkout via WhatsApp
-              <i class="ri-whatsapp-line"></i>
+              Lanjut Checkout via WhatsApp <i class="ri-whatsapp-line"></i>
             </button>
           </div>
         </aside>
