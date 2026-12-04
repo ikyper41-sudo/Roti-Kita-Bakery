@@ -2094,7 +2094,7 @@ i[class^="ri-"], i[class*=" ri-"] {
   padding: 0;
   overflow: hidden;
   isolation: isolate;
-  background: transparent url("assets/keranjang-kayu.png") center / 100% 100% no-repeat;
+  background: transparent url("assets/keranjang-kayu.webp") center / 100% 100% no-repeat;
   touch-action: pan-y;
 }
 .wood-basket::before,
@@ -2587,7 +2587,7 @@ i[class^="ri-"], i[class*=" ri-"] {
   .menu__grid.menu__rail > .menu__card > img { height: 105px; }
   .menu__grid.menu__rail > .menu__card h4 { font-size: .82rem; }
   .menu__grid.menu__rail > .menu__card p { font-size: .68rem; line-height: 1.4; }
-  .menu__grid.menu__rail > .menu__card__footer h3 { font-size: .78rem; }
+  .menu__grid.menu__rail > .menu__card .menu__card__footer h3 { font-size: .78rem; }
   .menu__grid.menu__rail > .menu__card .btn { padding: .42rem .55rem; font-size: .68rem; }
 }
 @media (max-width: 380px) {
