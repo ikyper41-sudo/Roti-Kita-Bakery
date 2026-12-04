@@ -1764,3 +1764,876 @@ i[class^="ri-"], i[class*=" ri-"] {
     border-radius: 75px 65px 45px 75px;
   }
 }
+
+/* =========================================
+   ROTI KITA - HERO PASTRY
+   Komposisi roti + papan kayu + animasi jatuh
+========================================= */
+
+.header__image {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.header__image .pastry-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 450px;
+  height: 450px;
+  margin: 1.5rem auto 1rem;
+  padding: 0;
+  overflow: visible;
+}
+
+/* Background kuning di belakang roti */
+.header__image .pastry-stage::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 13%;
+  left: 5%;
+  width: 90%;
+  height: 76%;
+  background: #FBB040;
+  border-radius: 42% 19% 11% 10% / 53% 17% 12% 12%;
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+
+/* Aturan dasar gambar */
+.header__image .pastry-stage > img {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+/* Papan kayu */
+.header__image .pastry-stage > .pastry-board {
+  width: 76%;
+  left: 12%;
+  bottom: 1%;
+  z-index: 1;
+}
+
+/* Semua roti */
+.header__image .pastry-stage > .pastry-piece {
+  width: 48%;
+  opacity: 1;
+  visibility: visible;
+  filter: drop-shadow(0 7px 8px rgba(80, 40, 10, 0.15));
+  will-change: transform, opacity;
+}
+
+/* Posisi roti */
+.pastry-plain {
+  top: 2%;
+  left: 7%;
+  z-index: 2;
+  --delay: 0s;
+  --tilt: -3deg;
+}
+
+.pastry-cream {
+  top: 17%;
+  right: 7%;
+  z-index: 3;
+  --delay: 0.55s;
+  --tilt: 3deg;
+}
+
+.pastry-chocolate {
+  top: 34%;
+  left: 7%;
+  z-index: 4;
+  --delay: 1.1s;
+  --tilt: -2deg;
+}
+
+.pastry-strawberry {
+  top: 51%;
+  right: 7%;
+  z-index: 5;
+  --delay: 1.65s;
+  --tilt: 2deg;
+}
+
+/* Animasi hanya aktif setelah JavaScript menambahkan class */
+.pastry-stage.is-animating .pastry-piece {
+  animation: pastryFall 1.25s cubic-bezier(.22, .75, .25, 1)
+    var(--delay) both;
+}
+
+/* Gerakan jatuh dan sedikit memantul */
+@keyframes pastryFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-500px) rotate(-12deg);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(12px) rotate(var(--tilt));
+  }
+
+  85% {
+    transform: translateY(-5px) rotate(var(--tilt));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tilt));
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .header__image .pastry-stage {
+    max-width: 400px;
+    height: 410px;
+  }
+
+  .header__image .pastry-stage > .pastry-piece {
+    width: 49%;
+  }
+}
+
+/* HP */
+@media (max-width: 480px) {
+  .header__image .pastry-stage {
+    max-width: 330px;
+    height: 350px;
+    margin: 0.75rem auto 1rem;
+  }
+
+  .header__image .pastry-stage > .pastry-piece {
+    width: 48%;
+  }
+
+  .header__image .pastry-stage > .pastry-board {
+    width: 78%;
+    left: 11%;
+  }
+}
+
+/* HP kecil */
+@media (max-width: 360px) {
+  .header__image .pastry-stage {
+    max-width: 300px;
+    height: 320px;
+  }
+}
+
+/* Hormati pengaturan pengurangan animasi */
+@media (prefers-reduced-motion: reduce) {
+  .pastry-stage.is-animating .pastry-piece {
+    animation: none;
+    opacity: 1;
+    transform: rotate(var(--tilt));
+  }
+}
+
+/* =====================================================
+   ROTI KITA - MENU HORIZONTAL + KERANJANG KAYU DI BAWAH
+===================================================== */
+.menu__container .section__header {
+  margin-bottom: 2rem;
+}
+
+.menu__grid.menu__rail {
+  display: flex;
+  align-items: stretch;
+  gap: 1.1rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 2.5rem .35rem 2rem;
+  margin: 0 -0.2rem 2rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #B8752A rgba(255,255,255,.35);
+  -webkit-overflow-scrolling: touch;
+}
+
+.menu__grid.menu__rail .menu__card {
+  flex: 0 0 220px;
+  min-width: 0;
+  padding: 1.15rem;
+  border-radius: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  scroll-snap-align: start;
+  text-align: left;
+  box-shadow: 0 10px 25px rgba(89, 69, 0, .09);
+}
+
+.menu__grid.menu__rail .menu__card > img {
+  width: 100%;
+  height: 145px;
+  max-width: none;
+  margin: 0 0 1rem;
+  object-fit: contain;
+  border-radius: .9rem;
+  transform: none;
+  box-shadow: none;
+  background: #fff9e9;
+}
+
+.menu__grid.menu__rail .menu__card h4 {
+  margin-bottom: .45rem;
+  font-size: 1rem;
+}
+
+.menu__grid.menu__rail .menu__card p {
+  margin-bottom: 1rem;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+
+.menu__grid.menu__rail .menu__card__footer {
+  margin-top: auto;
+  align-items: center;
+}
+
+.menu__grid.menu__rail .menu__card__footer h3 {
+  font-size: .98rem;
+}
+
+.menu__grid.menu__rail .menu__card__footer .btn {
+  padding: .55rem .8rem;
+  font-size: .8rem;
+  white-space: nowrap;
+}
+
+.menu__grid.menu__rail .menu__card--bestseller {
+  flex-basis: 390px;
+  position: relative;
+  padding: 1.25rem;
+  background: #fff8e7;
+  border: 2px solid #e9a32b;
+  box-shadow: 0 14px 32px rgba(116, 66, 12, .17);
+}
+
+.menu__card--bestseller::before {
+  content: "BESTSELLER";
+  align-self: flex-start;
+  margin-bottom: .8rem;
+  padding: .35rem .75rem;
+  color: #fff;
+  background: #9b4d20;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.menu__grid.menu__rail .menu__card--bestseller > img {
+  height: 175px;
+  background: #f8e7c5;
+}
+
+.visual-cart {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: rgba(255, 252, 242, .72);
+  border: 1px solid rgba(139, 83, 28, .16);
+  border-radius: 1.5rem;
+  box-shadow: 0 15px 35px rgba(89, 69, 0, .08);
+}
+
+.visual-cart__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.visual-cart__eyebrow {
+  color: #9b5c25;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.visual-cart__heading h3 {
+  margin: .2rem 0;
+  color: var(--text-dark);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.visual-cart__heading h3 span { color: #a85e24; }
+.visual-cart__heading p {
+  color: var(--text-light);
+  font-size: .82rem;
+}
+
+.visual-cart__count {
+  flex: 0 0 auto;
+  padding: .5rem .85rem;
+  color: #704015;
+  background: #f4d39b;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+/* AREA KERANJANG: gambar roti bebas dipindahkan di dalam batas kayu */
+.wood-basket {
+  position: relative;
+  width: min(100%, 920px);
+  margin-inline: auto;
+  aspect-ratio: 1392 / 1130;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent url("assets/keranjang-kayu.png") center / 100% 100% no-repeat;
+  touch-action: pan-y;
+}
+.wood-basket::before,
+.wood-basket::after { display: none; content: none; }
+
+/* Batas interaksi dibuat lebih kecil dari gambar kayu agar roti tetap di dalam sisi keranjang. */
+.basket-items {
+  position: absolute;
+  z-index: 2;
+  inset: 17% 12% 17%;
+  overflow: hidden;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.basket-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  color: #75451e;
+  text-align: center;
+  font-size: clamp(.72rem, 1.5vw, .95rem);
+  font-weight: 700;
+  pointer-events: none;
+}
+.basket-product {
+  position: absolute;
+  width: clamp(64px, 10vw, 118px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.basket-product.is-dragging { cursor: grabbing; }
+.basket-product__image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: inherit;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.basket-product__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 5px rgba(70, 38, 12, .25));
+}
+.basket-product__image.is-selected img {
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.95)) drop-shadow(0 5px 5px rgba(70,38,12,.3));
+}
+.basket-product__remove {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  z-index: 5;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #a63f24;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.7);
+  transition: .16s ease;
+}
+.basket-product__image.is-selected .basket-product__remove {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+.basket-product__remove[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+
+.visual-cart__checkout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.7rem;
+}
+.visual-cart__checkout p {
+  color: var(--text-light);
+  font-size: .82rem;
+}
+.visual-cart__checkout .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  white-space: nowrap;
+}
+
+.checkout-intro {
+  margin-bottom: 1rem;
+  color: var(--text-light);
+  font-size: .9rem;
+}
+
+/* Checkout tetap berupa panel yang sama, hanya dibuka setelah tombol Bayar ditekan. */
+@media (max-width: 600px) {
+  .menu__grid.menu__rail { gap: .8rem; padding-top: 2rem; }
+  .menu__grid.menu__rail .menu__card { flex-basis: 190px; padding: .9rem; }
+  .menu__grid.menu__rail .menu__card--bestseller { flex-basis: 285px; }
+  .menu__grid.menu__rail .menu__card > img { height: 120px; }
+  .menu__grid.menu__rail .menu__card--bestseller > img { height: 145px; }
+  .visual-cart { padding: 1rem .8rem; }
+  .visual-cart__heading { align-items: flex-start; }
+  .visual-cart__heading p { max-width: 230px; font-size: .74rem; }
+  .wood-basket { width: 100%; }
+  .basket-items { inset: 17% 12% 17%; }
+  .basket-product { width: clamp(52px, 17vw, 86px); }
+  .visual-cart__checkout { align-items: stretch; flex-direction: column; }
+  .visual-cart__checkout .btn { justify-content: center; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .basket-product__image { transition: none; }
+}
+
+/* FIX MENU MOBILE - ROTI KITA */
+@media screen and (max-width: 768px) {
+  .menu__grid.menu__rail {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    gap: 16px;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+
+    padding: 35px 8px 20px;
+    margin: 0 0 25px;
+
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu__grid.menu__rail .menu__card {
+    flex: 0 0 78vw;
+    width: 78vw;
+    max-width: 280px;
+    min-width: 0;
+    height: auto;
+    scroll-snap-align: start;
+  }
+
+  .menu__grid.menu__rail .menu__card--bestseller {
+    flex: 0 0 85vw;
+    max-width: 310px;
+  }
+
+  .menu__grid.menu__rail .menu__card > img {
+    display: block;
+    width: 100%;
+    height: 145px;
+    object-fit: contain;
+  }
+}
+
+/* ===== FIX FINAL MENU MOBILE: KARTU SELALU TAMPIL ===== */
+.menu__grid.menu__rail {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+}
+
+.menu__grid.menu__rail > .menu__card {
+  flex-shrink: 0 !important;
+}
+
+@media screen and (max-width: 768px) {
+  .menu__container {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .menu__grid.menu__rail {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap !important;
+    gap: 14px;
+    padding: 34px 8px 22px;
+    margin: 0 0 24px;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu__grid.menu__rail > .menu__card {
+    flex: 0 0 78vw !important;
+    width: 78vw;
+    max-width: 290px;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .menu__grid.menu__rail > .menu__card--bestseller {
+    flex-basis: 85vw !important;
+    max-width: 315px;
+  }
+
+  .menu__grid.menu__rail > .menu__card > img {
+    display: block;
+    width: 100%;
+    height: 145px;
+    max-width: none;
+    object-fit: contain;
+    transform: none;
+  }
+}
+
+
+/* ===== DIALOG KUSTOM: KERANJANG KOSONG ===== */
+.empty-cart-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(32, 27, 12, 0.48);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  opacity: 1;
+  animation: emptyNoticeFadeIn 0.18s ease both;
+}
+
+.empty-cart-notice__panel {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 38px 30px 30px;
+  text-align: center;
+  color: var(--text-dark, #594500);
+  background: var(--white, #fffcf2);
+  border: 1px solid rgba(229, 170, 0, 0.24);
+  border-radius: 28px;
+  box-shadow: 0 24px 70px rgba(38, 29, 0, 0.22);
+  animation: emptyNoticePop 0.22s ease both;
+}
+
+.empty-cart-notice__close {
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(89, 69, 0, 0.13);
+  border-radius: 50%;
+  color: var(--text-dark, #594500);
+  background: transparent;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.empty-cart-notice__icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 17px;
+  border-radius: 50%;
+  color: var(--text-dark, #594500);
+  background: #ffe8ad;
+  font-size: 34px;
+}
+
+.empty-cart-notice__eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-light, #8a6a12);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.empty-cart-notice__panel h3 {
+  margin: 0 0 10px;
+  color: var(--text-dark, #594500);
+  font-size: clamp(1.25rem, 4vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.empty-cart-notice__panel p {
+  max-width: 330px;
+  margin: 0 auto 23px;
+  color: var(--text-light, #8a6a12);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.empty-cart-notice__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 180px;
+  border-radius: 14px 24px 14px 24px;
+  font-weight: 700;
+}
+
+.empty-cart-notice-open {
+  overflow: hidden;
+}
+
+.empty-cart-notice.is-closing {
+  animation: emptyNoticeFadeOut 0.18s ease both;
+}
+
+@keyframes emptyNoticeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes emptyNoticeFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes emptyNoticePop {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 480px) {
+  .empty-cart-notice__panel {
+    padding: 34px 22px 24px;
+    border-radius: 24px;
+  }
+}
+
+
+/* =====================================================
+   MENU SHOWCASE FINAL: BESTSELLER TETAP DI KIRI
+   Menu reguler memiliki scroll horizontal sendiri.
+===================================================== */
+.menu-showcase {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.78fr) minmax(0, 1.65fr);
+  align-items: stretch;
+  gap: clamp(1rem, 2.2vw, 2rem);
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 2rem;
+}
+.menu-bestseller {
+  min-width: 0;
+  align-self: stretch;
+}
+.menu-bestseller > .menu__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 1.15rem;
+  border: 2px solid #e9a32b;
+  border-radius: 1.4rem;
+  background: #fff8e7;
+  box-shadow: 0 14px 32px rgba(116, 66, 12, .17);
+  text-align: left;
+}
+.menu-bestseller > .menu__card::before {
+  content: "BESTSELLER";
+  align-self: flex-start;
+  margin-bottom: .8rem;
+  padding: .35rem .75rem;
+  color: #fff;
+  background: #9b4d20;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.menu-bestseller > .menu__card > img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: clamp(145px, 18vw, 220px);
+  margin: 0 0 1rem;
+  object-fit: contain;
+  border-radius: .9rem;
+  background: #f8e7c5;
+  transform: none;
+}
+.menu-regular-area {
+  min-width: 0;
+  overflow: hidden;
+}
+.menu-regular-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem .8rem;
+  margin: 0 0 .65rem;
+}
+.menu-regular-heading h3 { margin: 0; font-size: 1.15rem; }
+.menu-regular-heading span { color: var(--text-light); font-size: .75rem; }
+.menu__grid.menu__rail {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: stretch;
+  gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: .8rem .25rem 1.4rem;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #B8752A rgba(255,255,255,.35);
+}
+.menu__grid.menu__rail > .menu__card {
+  display: flex !important;
+  flex: 0 0 clamp(175px, 18vw, 220px) !important;
+  flex-shrink: 0 !important;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  scroll-snap-align: start;
+}
+.menu__grid.menu__rail > .menu__card > img {
+  display: block;
+  width: 100%;
+  height: 145px;
+  max-width: none;
+  object-fit: contain;
+  transform: none;
+}
+.menu__grid.menu__rail > .menu__card p { line-height: 1.5; }
+
+@media (max-width: 768px) {
+  .menu-showcase {
+    grid-template-columns: minmax(118px, 0.72fr) minmax(0, 1.28fr);
+    gap: .7rem;
+    align-items: stretch;
+  }
+  .menu-bestseller > .menu__card { padding: .7rem; border-radius: 1rem; }
+  .menu-bestseller > .menu__card > img { height: 115px; margin-bottom: .65rem; }
+  .menu-bestseller .menu__card h4 { font-size: .88rem; }
+  .menu-bestseller .menu__card p { font-size: .72rem; line-height: 1.4; }
+  .menu-bestseller .menu__card__footer { flex-wrap: wrap; gap: .5rem; }
+  .menu-bestseller .menu__card__footer h3 { font-size: .85rem; }
+  .menu-bestseller .menu__card__footer .btn { padding: .45rem .55rem; font-size: .7rem; }
+  .menu-regular-heading { display: block; }
+  .menu-regular-heading h3 { font-size: .95rem; }
+  .menu-regular-heading span { display: block; margin-top: .2rem; font-size: .65rem; }
+  .menu__grid.menu__rail { gap: .65rem; padding: .65rem .15rem 1rem; }
+  .menu__grid.menu__rail > .menu__card { flex-basis: 155px !important; padding: .7rem; border-radius: .9rem; }
+  .menu__grid.menu__rail > .menu__card > img { height: 105px; }
+  .menu__grid.menu__rail > .menu__card h4 { font-size: .82rem; }
+  .menu__grid.menu__rail > .menu__card p { font-size: .68rem; line-height: 1.4; }
+  .menu__grid.menu__rail > .menu__card__footer h3 { font-size: .78rem; }
+  .menu__grid.menu__rail > .menu__card .btn { padding: .42rem .55rem; font-size: .68rem; }
+}
+@media (max-width: 380px) {
+  .menu-showcase { grid-template-columns: minmax(108px, .7fr) minmax(0, 1.3fr); gap: .55rem; }
+  .menu-bestseller > .menu__card { padding: .55rem; }
+  .menu-bestseller > .menu__card > img { height: 95px; }
+  .menu__grid.menu__rail > .menu__card { flex-basis: 140px !important; }
+}
+@media (min-width: 769px) {
+  .menu-showcase { grid-template-columns: minmax(250px, .8fr) minmax(0, 1.7fr); }
+}
+
+
+/* RINCIAN MENU DI PANEL CHECKOUT */
+.checkout-order {
+  margin: 1.25rem 0 1.1rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(217, 154, 0, .35);
+  border-bottom: 1px solid rgba(217, 154, 0, .35);
+}
+.checkout-order h3 {
+  margin: 0 0 .8rem;
+  color: var(--text-dark);
+  font-size: 1.05rem;
+}
+.checkout-order__items { display: grid; gap: .65rem; }
+.checkout-order__empty { margin: 0; color: var(--text-light); font-size: .9rem; }
+.checkout-order__row {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .75rem; border: 1px solid rgba(217, 154, 0, .25); border-radius: .7rem;
+  background: #fffdf8;
+}
+.checkout-order__info { display: grid; gap: .2rem; min-width: 0; }
+.checkout-order__info strong { color: var(--text-dark); font-size: .92rem; }
+.checkout-order__info span { color: var(--text-light); font-size: .78rem; }
+.checkout-order__info b { color: var(--text-dark); font-size: .86rem; }
+.checkout-order__qty { display: flex; align-items: center; gap: .55rem; flex-shrink: 0; }
+.checkout-order__qty button {
+  width: 30px; height: 30px; border: 1px solid var(--primary-color); border-radius: 8px;
+  background: #fff3dc; color: var(--text-dark); font-size: 1.15rem; font-weight: 700; cursor: pointer;
+}
+.checkout-order__qty button:hover { background: var(--primary-color); }
+.checkout-order__qty span { min-width: 1.2rem; text-align: center; color: var(--text-dark); font-weight: 700; }
+@media (max-width: 480px) {
+  .checkout-order__row { gap: .5rem; padding: .65rem; }
+  .checkout-order__info strong { font-size: .84rem; }
+  .checkout-order__qty { gap: .35rem; }
+  .checkout-order__qty button { width: 28px; height: 28px; }
+}
